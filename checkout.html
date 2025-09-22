@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Checkout — Globex Store</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">Globex Store</a>
+      <div class="controls"><a href="index.html" class="btn btn-ghost">Continue shopping</a></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="checkout-grid">
+      <div class="cart-summary">
+        <h2>Your Cart</h2>
+        <div id="checkoutItems"></div>
+        <div class="cart-total">Subtotal: <strong id="checkoutSubtotal">$0.00</strong></div>
+      </div>
+
+      <div class="checkout-form">
+        <h2>Shipping & Payment</h2>
+        <form id="checkoutForm" class="form-vertical">
+          <label for="cname">Full name</label>
+          <input id="cname" name="name" type="text" required>
+
+          <label for="cemail">Email</label>
+          <input id="cemail" name="email" type="email" required>
+
+          <label for="caddr">Shipping address</label>
+          <input id="caddr" name="address" type="text" required>
+
+          <label for="cpay">Payment (demo)</label>
+          <select id="cpay" name="payment">
+            <option>Credit card (demo)</option>
+            <option>Mobile money (demo)</option>
+            <option>Pay on delivery</option>
+          </select>
+
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit">Place order</button>
+            <button class="btn btn-ghost" type="button" id="clearCartCheckout">Clear cart</button>
+          </div>
+        </form>
+
+        <p id="checkoutStatus" class="status-text" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">© 2025 Globex Store</div>
+  </footer>
+
+  <script src="script.js" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Product — Globex Store</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">Globex Store</a>
+      <div class="controls">
+        <a href="index.html" class="btn btn-ghost">← Back to store</a>
+        <button class="btn cart-btn" id="openMiniCartTop">🛒 <span id="cartCountTop">0</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="productDetail" class="product-detail">
+      <!-- JS will render product here -->
+    </section>
+  </main>
+
+  <!-- Mini Cart reused -->
+  <aside id="miniCart" class="mini-cart" aria-hidden="true">
+    <div class="mini-cart-header">
+      <h3>Your cart</h3>
+      <button id="closeMiniCart" aria-label="Close cart">✕</button>
+    </div>
+    <div id="miniCartItems" class="mini-cart-items"></div>
+    <div class="mini-cart-footer">
+      <div class="mini-total">Total: <strong id="miniTotal">$0.00</strong></div>
+      <div class="mini-actions">
+        <a href="checkout.html" class="btn btn-primary">Checkout</a>
+        <button id="clearCartBtn" class="btn btn-ghost">Clear</button>
+      </div>
+    </div>
+  </aside>
+
+  <footer class="site-footer">
+    <div class="container">
+      <small>© 2025 Globex Store — demo</small>
+    </div>
+  </footer>
+
+  <script src="script.js" type="module"></script>
+</body>
+</html>
