@@ -1,14 +1,15 @@
-// script.js (module)
 const PRODUCTS = [
-  { id: 'p1', title: 'Skyline Sneakers', price: 89, category: 'Fashion', popularity: 85, img: 'https://picsum.photos/seed/p1/600/400', desc: 'Lightweight sneakers for city life.' },
-  { id: 'p2', title: 'Aurora Watch', price: 249, category: 'Accessories', popularity: 92, img: 'https://picsum.photos/seed/p2/600/400', desc: 'Minimal smartwatch with long battery.' },
-  { id: 'p3', title: 'Commuter Backpack', price: 59, category: 'Bags', popularity: 78, img: 'https://picsum.photos/seed/p3/600/400', desc: 'Water-resistant backpack, 20L.' },
-  { id: 'p4', title: 'Studio Headphones', price: 149, category: 'Electronics', popularity: 88, img: 'https://picsum.photos/seed/p4/600/400', desc: 'Over-ear, studio-quality sound.' },
-  { id: 'p5', title: 'Travel Thermos', price: 24, category: 'Home', popularity: 60, img: 'https://picsum.photos/seed/p5/600/400', desc: 'Keeps drinks hot for 12h.' },
-  { id: 'p6', title: 'Compact Drone', price: 399, category: 'Electronics', popularity: 95, img: 'https://picsum.photos/seed/p6/600/400', desc: '4k camera, foldable, pro features.' },
-  { id: 'p7', title: 'Classic Sunglasses', price: 69, category: 'Accessories', popularity: 79, img: 'https://picsum.photos/seed/p7/600/400', desc: 'UV400 protection, timeless style.' },
-  { id: 'p8', title: 'Weekend Duffel', price: 99, category: 'Bags', popularity: 72, img: 'https://picsum.photos/seed/p8/600/400', desc: 'Spacious weekender bag.' }
+  { id: 'p1', title: 'Skyline Sneakers', price: 89, category: 'Fashion', popularity: 85, img: 'assets/Skyline Sneakers.jpg', desc: 'Lightweight sneakers for city life.' },
+  { id: 'p2', title: 'Aurora Watch', price: 249, category: 'Accessories', popularity: 92, img: 'assets/Aurora Watch.jpg', desc: 'Minimal smartwatch with long battery.' },
+  { id: 'p3', title: 'Commuter Backpack', price: 59, category: 'Bags', popularity: 78, img: 'assets/Commuter Backpack.jpg', desc: 'Water-resistant backpack, 20L.' },
+  { id: 'p4', title: 'Studio Headphones', price: 149, category: 'Electronics', popularity: 88, img: 'assets/Studio Headphones.jpg', desc: 'Over-ear, studio-quality sound.' },
+  { id: 'p5', title: 'Travel Thermos', price: 24, category: 'Home', popularity: 60, img: 'assets/Travel Thermos.jpg', desc: 'Keeps drinks hot for 12h.' },
+  { id: 'p6', title: 'Compact Drone', price: 399, category: 'Electronics', popularity: 95, img: 'assets/Compact Drone.jpg', desc: '4k camera, foldable, pro features.' },
+  { id: 'p7', title: 'Classic Sunglasses', price: 69, category: 'Accessories', popularity: 79, img: 'assets/Classic Sunglasses.jpg', desc: 'UV400 protection, timeless style.' },
+  { id: 'p8', title: 'Weekend Duffel', price: 99, category: 'Bags', popularity: 72, img: 'assets/Weekend Duffel.jpg', desc: 'Spacious weekender bag.' }
 ];
+
+
 
 // -------------------- Utilities --------------------
 const qs = sel => document.querySelector(sel);
@@ -321,5 +322,36 @@ document.addEventListener('DOMContentLoaded', () => {
       // handled earlier via updateCartUI
     }
   });
+// Contact form submission using Formspree
+const contactForm = document.getElementById("contact-form");
+if (contactForm) {
+    contactForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const formData = {
+            name: contactForm.name.value,
+            email: contactForm.email.value,
+            message: contactForm.message.value
+        };
+
+        try {
+            const response = await fetch("https://formspree.io/f/xkgqwqvp", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(formData)
+            });
+
+            if (response.ok) {
+                alert("Message sent! Thank you for contacting us.");
+                contactForm.reset();
+            } else {
+                alert("Oops! Something went wrong.");
+            }
+        } catch (error) {
+            console.error("Form error:", error);
+            alert("Error sending message.");
+        }
+    });
+}
 
 });
